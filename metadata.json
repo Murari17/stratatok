@@ -1,0 +1,6 @@
+{
+  "name": "StrataTok",
+  "description": "Two-stage subword-to-superword English LLM tokenizer engineering workbench, specification, live trainer, adversarial audit suite, and iso-FLOP validation planner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,41 @@
+name: Phase-1 Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  phase1-ts-gates:
+    name: TypeScript Tests, 10k Fuzzer, Typecheck & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run unit, leakage, canary, adversarial & Stage-2 accounting suite (9/9)
+        run: npx --yes tsx --test src/tokenizer/tokenizer.test.ts
+
+      - name: Run Phase-1 ablation, Stage-2 audit & 10,000-string UTF-8 spoof fuzzer
+        run: npx --yes tsx eval/run_ablation.ts --vocabs 2048,16384,65536,100000 --seed 1337 --fuzz 10000
+
+      - name: Syntax-check parity & Phase-2 host handoff scripts
+        run: |
+          python3 -m py_compile eval/verify_rust_parity.py
+          bash -n scripts/phase2_host_handoff.sh
+
+      - name: Typecheck (tsc --noEmit)
+        run: npm run lint
+
+      - name: Production Vite build
+        run: npm run build

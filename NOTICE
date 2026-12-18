@@ -1,0 +1,17 @@
+StrataTok
+Copyright 2026 Murari
+
+This product includes software developed as part of the StrataTok project
+(https://github.com/Murari17/stratatok).
+
+Disclosures & Scope Notes:
+- Phase-1 release (v0.1.0-phase1) covers the linear-time FSM pre-tokenizer
+  specification, TypeScript reference/inspector, strict leakage-audited
+  37/9/6 micro-corpus harness, reconciled Stage-2 accounting, and
+  Phase-2 host handoff scripts.
+- crates/stratatok-core/ was not compiled or parity-verified inside the
+  sandboxed build environment; Rust/PyO3/WASM execution is pending host
+  verification via eval/verify_rust_parity.py.
+- External tokenizer comparisons (e.g., o200k_base, cl100k_base, Llama-3.x)
+  are explicitly labeled as Unmatched Ref baselines unless evaluated under
+  matched vocabulary budgets.
